@@ -1,0 +1,11 @@
+interface:
+  display_name: "Recurring charges"
+  short_description: "Review subscriptions and recurring bills"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "betteroff"
+      description: "BetterOff MCP server"
+      transport: "streamable_http"
+      url: "https://api.betteroff.finance/mcp"

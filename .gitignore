@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local operations, reviewer material, and credentials are not public artifacts.
+/.private/
+/todo-mcp.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.claude/scheduled_tasks.lock

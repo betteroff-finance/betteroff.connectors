@@ -1,0 +1,11 @@
+interface:
+  display_name: "Financial checkup"
+  short_description: "Find gaps in your financial checklist"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "betteroff"
+      description: "BetterOff MCP server"
+      transport: "streamable_http"
+      url: "https://api.betteroff.finance/mcp"

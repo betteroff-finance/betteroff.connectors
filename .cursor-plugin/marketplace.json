@@ -1,0 +1,16 @@
+{
+  "name": "betteroff",
+  "owner": {
+    "name": "FinSync LLC"
+  },
+  "metadata": {
+    "description": "BetterOff connectors for reading household finances and preparing corrections for approval in BetterOff."
+  },
+  "plugins": [
+    {
+      "name": "betteroff",
+      "source": "./plugins/betteroff",
+      "description": "See net worth, spending, cash flow, investments, and debt from your BetterOff accounts; prepare corrections for approval."
+    }
+  ]
+}

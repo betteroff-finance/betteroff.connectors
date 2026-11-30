@@ -1,0 +1,20 @@
+{
+  "name": "betteroff",
+  "interface": {
+    "displayName": "BetterOff"
+  },
+  "plugins": [
+    {
+      "name": "betteroff",
+      "source": {
+        "source": "local",
+        "path": "./plugins/betteroff"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    }
+  ]
+}

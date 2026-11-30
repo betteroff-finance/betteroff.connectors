@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "finance.betteroff/mcp",
+  "title": "BetterOff",
+  "description": "Chief and six AI agents check your accounts for fees and tax savings. You approve every change.",
+  "version": "0.5.4",
+  "websiteUrl": "https://betteroff.finance/agents?utm_source=mcp-registry&utm_medium=directory&utm_campaign=mcp-listing",
+  "icons": [
+    {
+      "src": "https://api.betteroff.finance/.well-known/betteroff-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.betteroff.finance/mcp"
+    }
+  ]
+}

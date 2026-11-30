@@ -1,0 +1,16 @@
+{
+	"name": "betteroff",
+	"displayName": "BetterOff",
+	"version": "0.6.1",
+	"description": "See net worth, spending, cash flow, investments, and debt from your BetterOff accounts; prepare corrections for approval.",
+	"author": {
+		"name": "FinSync LLC"
+	},
+	"homepage": "https://betteroff.finance",
+	"repository": "https://github.com/betteroff-finance/betteroff.connectors",
+	"license": "MIT",
+	"keywords": ["finance", "household", "net-worth", "budgeting", "mcp"],
+	"logo": "assets/icon.png",
+	"skills": "./skills/",
+	"mcpServers": "./.mcp.json"
+}

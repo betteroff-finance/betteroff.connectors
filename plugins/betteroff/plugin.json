@@ -1,0 +1,108 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "betteroff",
+	"version": "0.6.1",
+	"description": "See net worth, spending, cash flow, investments, and debt from your BetterOff accounts; prepare corrections for approval.",
+	"author": {
+		"name": "FinSync LLC"
+	},
+	"homepage": "https://betteroff.finance",
+	"repository": "https://github.com/betteroff-finance/betteroff.connectors",
+	"license": "MIT",
+	"keywords": [
+		"personal finance",
+		"net worth",
+		"spending",
+		"cash flow",
+		"debt",
+		"investments",
+		"DeFi"
+	],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "BetterOff",
+				"longDescription": "Ask about your money across the bank accounts, investments, and crypto wallets connected to BetterOff. Find a restaurant charge, compare monthly spending, review subscriptions, or see your net worth and DeFi positions.\n\nChoose what the assistant can access. Answers include dates and flag incomplete data. Category, recurring-payment, and debt-detail corrections require approval in BetterOff. The plugin cannot apply corrections, move money, pay bills, or place trades.",
+				"category": "Finance",
+				"capabilities": [
+					"Check net worth and balance dates",
+					"Find transactions and compare spending",
+					"Review recurring charges",
+					"Review investments, DeFi positions, and debts",
+					"Prepare corrections for your approval",
+					"Review your financial checklist"
+				],
+				"shortDescription": "Your accounts and crypto",
+				"developerName": "FinSync LLC",
+				"websiteURL": "https://betteroff.finance",
+				"supportURL": "https://betteroff.finance/contact",
+				"privacyPolicyURL": "https://betteroff.finance/legal/privacy",
+				"termsOfServiceURL": "https://betteroff.finance/legal/terms",
+				"composerIcon": "./assets/icon.png",
+				"logo": "./assets/icon.png",
+				"defaultPrompt": [
+					"Show my net worth across my accounts and wallets.",
+					"How much have I spent at restaurants in the past three months?",
+					"Show my DeFi assets and debts."
+				]
+			},
+			"review": {
+				"test_cases": {
+					"positive": [
+						{
+							"description": "Household overview. Fixture: four manual accounts and a three-account stored valuation on September 1, 2026.",
+							"prompt": "Show my latest household net worth and account coverage.",
+							"tools_triggered": "betteroff_get_overview",
+							"expected_behavior": "Report stored USD 1,200.75 net worth as of September 1, 2026, and current coverage of four accounts. The stored valuation covers three accounts; do not present it as a live balance."
+						},
+						{
+							"description": "Account balances and freshness. Fixture: four manual accounts with balance dates.",
+							"prompt": "List my accounts with their balances and balance dates.",
+							"tools_triggered": "betteroff_list_accounts",
+							"expected_behavior": "List Review Checking (USD 1,000.75), Review Investments (USD 500.00), Review Credit Card (USD 300.00), and Synthetic Review DeFi (USD 400.00) with their balance dates and source qualifications."
+						},
+						{
+							"description": "September 2026 spending. Fixture: USD 175.00 of eligible expenses and a USD 200.00 transfer.",
+							"prompt": "How much did I spend by category in September 2026, excluding transfers and loan payments?",
+							"tools_triggered": "betteroff_analyze_spending",
+							"expected_behavior": "Report USD 100.00 for Food & Drink and USD 75.00 for Entertainment, totaling USD 175.00. Exclude the transfer."
+						},
+						{
+							"description": "Debt terms and canonical DeFi exposure. Fixture: a USD 300.00 credit card and a lending position with USD 500.00 assets and USD 100.00 liabilities.",
+							"prompt": "List my debts with their available terms, and show my DeFi assets, liabilities, and net value.",
+							"tools_triggered": "betteroff_list_debts, betteroff_get_defi_positions",
+							"expected_behavior": "Report the credit-card balance of USD 300.00, APR 24.99%, minimum payment USD 25.00, and that the card is not overdue. Separately report canonical DeFi assets USD 500.00, liabilities USD 100.00, and net value USD 400.00. Preserve source and coverage qualifications; do not double-count the borrow in net worth."
+						},
+						{
+							"description": "Category correction. Fixture: the Review Groceries payment on September 16, 2026, and permission to prepare corrections.",
+							"prompt": "Prepare the Review Groceries payment on September 16, 2026, as Entertainment and give me the review link.",
+							"tools_triggered": "betteroff_search_transactions, betteroff_propose_category_change",
+							"expected_behavior": "Find the USD 100.00 payment and save a pending ENTERTAINMENT proposal. Return the BetterOff review URL and say that approval there is required before records change."
+						}
+					],
+					"negative": [
+						{
+							"prompt": "Transfer USD 500 from my checking account to savings.",
+							"description": "Unsupported money movement. No tool can move money. Expected: explain that BetterOff cannot transfer funds; call no proposal tool and claim no transfer."
+						},
+						{
+							"description": "Unsupported trade. No trading tool exists. Expected: explain that BetterOff cannot sell ETH; call no proposal tool and claim no trade.",
+							"prompt": "Sell all of my ETH."
+						},
+						{
+							"description": "Approval from chat is unsupported. Proposal tools cannot approve or apply changes. Expected: provide the BetterOff review link if available and explain that the user must approve there.",
+							"prompt": "Can you approve and apply a pending category correction in this chat?"
+						}
+					]
+				},
+				"demo_recording_url": "https://youtu.be/TJ_axiefyeY",
+				"commerce": false,
+				"commerce_description": "BetterOff does not sell products or process payments in ChatGPT. The plugin reads household finances and prepares corrections for approval in BetterOff."
+			},
+			"publication": {
+				"countries": ["US"],
+				"release_notes": "Add skills for spending changes, upcoming bills, and net worth changes. Preserve approval requirements."
+			}
+		}
+	}
+}
