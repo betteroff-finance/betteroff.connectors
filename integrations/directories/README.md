@@ -88,7 +88,7 @@ BetterOff puts Chief and six AI agents inside your AI assistant. Chief reads wha
 
 You can also review balances, net worth, spending, cash flow, recurring charges, investments, and debt. Results include dates, source status, and incomplete-data warnings.
 
-An eligible BetterOff household owner signs in and chooses permissions. All household members must consent to AI processing, and the owner must accept the applicable Terms. Financial information returned by tools is shared with the connected client. BetterOff has one plan, Plus, paid from sign-up with a 30-day money-back guarantee and no free trial. Without a subscription or comp the household is read-only, and every agent returns a link to subscribe instead of a result.
+An eligible BetterOff household owner signs in and chooses permissions. All household members must consent to AI processing, and the owner must accept the applicable Terms. Financial information returned by tools is shared with the connected client. BetterOff is paid from sign-up (BetterOff Personal for a household, BetterOff Business for a business), with no free plan or trial; payments are non-refundable except as the Terms provide. Without a subscription or comp the household is read-only, and every agent returns a link to subscribe instead of a result.
 
 Agents read data, file findings, and prepare corrections. Correction tools prepare changes for approval in BetterOff. MCP tools cannot approve or apply those changes, send anything on the user's behalf, or move money. A separate, opt-in feedback tool sends user-approved diagnostic reports.
 

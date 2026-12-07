@@ -9,7 +9,7 @@ Connector package 0.7.0 describes hosted server 0.11.0 at `https://api.betteroff
 
 - **Read** tools return data and change nothing.
 - **Write** tools save proposals you approve in BetterOff, add or update hand-entered accounts, edit a business's books after the user's clear yes, respond to findings, start or ask your BetterOff agents, track a public wallet, or send feedback. None moves money, pays bills, or places trades. Corrections and household file proposals change nothing until you approve them in BetterOff; the other write tools take effect when called.
-- BetterOff has one plan, Plus (paid from sign-up, no free trial, 30-day money-back guarantee). Without a subscription or comp the household is read-only, and tools that need Plus return `CORE_REQUIRED`, over MCP or REST.
+- BetterOff is paid from sign-up (BetterOff Personal for a household, BetterOff Business for a business; no free plan or trial; see https://betteroff.finance/pricing). Without a subscription or comp the household is read-only, and tools that need a subscription return `CORE_REQUIRED`, over MCP or REST.
 
 The same catalog is available as [tools.json](../tools.json). With an API token, call any tool at `POST https://api.betteroff.finance/v1/tools/{name}`; see the [developer documentation](https://betteroff.finance/developers) and the [tool OpenAPI document](https://api.betteroff.finance/openapi/tools.json).
 

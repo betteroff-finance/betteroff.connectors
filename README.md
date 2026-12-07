@@ -36,7 +36,7 @@ Connect your AI client to [BetterOff](https://betteroff.finance/github) to revie
 ## Before you start
 
 - **Account:** You need a BetterOff household owner account and a client listed below. To ask about your finances, first connect a supported financial account or wallet in BetterOff.
-- **Plan:** BetterOff has one plan, Plus, paid from sign-up with a 30-day money-back guarantee. There is no free trial. Without a subscription or comp the household is read-only, and tools that need Plus return `CORE_REQUIRED`. The same applies over MCP and REST.
+- **Plan:** BetterOff is paid from sign-up: BetterOff Personal for a household, BetterOff Business for a business ([pricing](https://betteroff.finance/pricing)). There is no free plan or trial, and payments are non-refundable except as the [Terms](https://betteroff.finance/legal/terms) provide. Without a subscription or comp the household is read-only, and tools that need a subscription return `CORE_REQUIRED`. The same applies over MCP and REST.
 - **Consent:** Every household member must turn on **Chat data access** in BetterOff settings, and you must accept the applicable BetterOff Terms. Your connected client receives the data that each tool returns.
 - **Approval:** The connector prepares corrections for your review. It cannot apply a correction or move money.
 
