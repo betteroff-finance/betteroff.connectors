@@ -6,3 +6,8 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      # CodeQL fails unless init and analyze run the same version.
+      codeql:
+        patterns:
+          - github/codeql-action*
