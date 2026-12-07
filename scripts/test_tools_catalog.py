@@ -99,9 +99,28 @@ class ToolCatalogTests(unittest.TestCase):
             operation['x-mcp-annotations'] = {'readOnlyHint': read_only,
                                               'destructiveHint': tool.get('destructive', False)}
 
-    def test_no_tool_is_destructive(self):
+    # Tools that change records when called. A new one fails here until it is reviewed and added.
+    DESTRUCTIVE = [
+        'betteroff_submit_feedback',
+        'betteroff_track_wallet',
+        'betteroff_add_manual_account',
+        'betteroff_update_manual_balance',
+        'betteroff_run_agent',
+        'betteroff_respond_to_finding',
+        'betteroff_request_check',
+        'betteroff_recategorize_transaction',
+        'betteroff_mark_business_or_personal',
+        'betteroff_add_charge_note',
+        'betteroff_log_trip',
+        'betteroff_decide_crew_receipt',
+        'betteroff_assign_charge_to_job',
+    ]
+
+    def test_destructive_tools_are_reviewed_writes(self):
         tools = json.loads((ROOT / 'tools.json').read_text())['tools']
-        self.assertEqual([t['name'] for t in tools if t.get('destructive')], [])
+        destructive = [t for t in tools if t.get('destructive')]
+        self.assertEqual([t['name'] for t in destructive], self.DESTRUCTIVE)
+        self.assertEqual([t['name'] for t in destructive if t['readOnly']], [])
 
     def test_live_description_drift_fails(self):
         catalog = json.loads((self.root / 'tools.json').read_text())
@@ -168,7 +187,7 @@ class ToolCatalogTests(unittest.TestCase):
         self.assertIn(f'README.md must state "{count} tools"', check(self.root))
 
     def test_render_counts_tools(self):
-        self.assertIn('36 tools: 28 read tools and 8 write tools', render(json.loads((ROOT / 'tools.json').read_text())))
+        self.assertIn('65 tools: 46 read tools and 19 write tools', render(json.loads((ROOT / 'tools.json').read_text())))
 
 
     def test_live_skill_input_drift_fails(self):

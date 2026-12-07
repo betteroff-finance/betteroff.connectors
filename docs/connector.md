@@ -18,15 +18,18 @@ Confirm that the result identifies your household and reports observation dates 
 
 ## What the connector can do
 
-Connector package 0.6.1 describes hosted server 0.8.5 and defines up to 36 tools; clients see only the tools allowed by their permissions. The [tool reference](tools.md) lists each tool's access and scopes:
+Connector package 0.7.0 describes hosted server 0.11.0 and defines up to 65 tools; clients see only the tools allowed by their permissions. The [tool reference](tools.md) lists each tool's access and scopes:
 
-- **25 financial reads and analyses** cover setup status, accounts, net worth, cash flow, recurring items, holdings, transactions, spending, debts, budgets, taxes, giving, checklist progress, deadlines, observations, financial activity, cash rules, and plan checkout links.
-- **Five correction proposals** cover payment categories, recurring items, debt details, allocation targets, and budgets.
+- **42 financial reads and analyses** cover setup status, accounts, net worth, cash flow, balance forecasts, recurring items, holdings, cost basis and tax lots, transactions, spending, debts, budgets, taxes (the full return, tax plans, scenarios, line traces, the tax interview, provisions, business taxes, and tax-year summaries), giving, checklist progress, deadlines, findings, financial activity, purchase checks, the household file, crew receipts, and plan checkout links.
+- **Four correction proposals** cover payment categories, recurring items, debt details, and budgets. Nothing changes until you approve the proposal in BetterOff.
+- **Two household file proposals**, `betteroff_propose_household_fact` and `betteroff_record_decision`, save a lasting fact or a money decision you state. They need `household:propose` permission, and no agent reads them until the household confirms them in BetterOff.
+- **Two manual account tools**, `betteroff_add_manual_account` and `betteroff_update_manual_balance`, add an account you describe and set its balance. They need `accounts:manual` permission and cannot change bank-connected accounts.
+- **Six business book edits** recategorize a transaction, mark a charge business or personal, add a note to a charge, log a business trip, approve or mark paid a crew receipt, and assign a charge to a job. They need `books:write` permission, take effect when called, and the client must get your clear yes in the conversation first. They change only BetterOff's records and never move money.
 - **One wallet tool**, `betteroff_track_wallet`, adds a public wallet address you provide so BetterOff tracks its balances. It requires separate, opt-in `wallets:track` permission and cannot sign or move funds.
-- **Four agent tools** get Chief's weekly list of what to do first (`betteroff_get_chief_list`), list your BetterOff agents (`betteroff_list_agents`), start one now (`betteroff_run_agent`), and read its summary and findings when it finishes (`betteroff_get_agent_run`). An agent reads data, files findings, and prepares corrections for you to approve; it never moves money or sends anything. Each agent runs at most once per ten minutes on demand, and an agent your plan does not include returns `PLAN_REQUIRED` with a link to start a Plus trial. Starting a run takes a household owner or admin.
+- **Seven agent tools** get Chief's weekly list of what to do first (`betteroff_get_chief_list`), list your BetterOff agents (`betteroff_list_agents`), start one now (`betteroff_run_agent`), read its summary and findings when it finishes (`betteroff_get_agent_run`), ask an agent to check a question (`betteroff_request_check`) and read its answer (`betteroff_get_request`), and dismiss, snooze or mark done a finding (`betteroff_respond_to_finding`). An agent reads data, files findings, and prepares corrections for you to approve; it never moves money or sends anything. Each agent runs at most once per ten minutes on demand. Without a subscription or comp, agent tools return `PLAN_REQUIRED` with a link to subscribe. Starting a run takes a household owner or admin.
 - **One feedback tool**, `betteroff_submit_feedback`, sends diagnostic reports you approve. It requires separate, opt-in `feedback:submit` permission. Reports must exclude financial records, conversation history, tool payloads, and credentials.
 
-The full catalog contains 28 read-only tools and 8 tools that write pending records, add a tracked wallet, start an agent run, or send feedback. Reconnect BetterOff when you need to request a permission missing from your existing connection.
+The full catalog contains 46 read-only tools and 19 write tools. Reconnect BetterOff when you need to request a permission missing from your existing connection.
 
 ### Result quality
 
@@ -64,7 +67,7 @@ Skills give your AI client instructions for specific tasks. Each skill works on 
 
 Preparing a correction proposal does not change financial records. Open the proposal’s BetterOff review page to inspect and approve it. For category corrections, check whether approval affects selected payments, matching payments, or a future rule.
 
-The connector cannot apply corrections, move money, pay bills, or place trades. A client’s tool prompt authorizes that tool call; you still approve the correction in BetterOff.
+The connector cannot apply corrections, move money, pay bills, or place trades. A client’s tool prompt authorizes that tool call; you still approve the correction in BetterOff. Manual account tools, business book edits, and finding responses change BetterOff's records when called, so the client must ask you first.
 
 Only an eligible household owner can grant access. Access lasts up to 30 days. You can disconnect sooner in [BetterOff Agent connections](https://app.betteroff.finance/settings/agents).
 

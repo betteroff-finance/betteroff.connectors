@@ -42,7 +42,7 @@ Then make these reads. They are independent, so make them together when the clie
 - `betteroff_detect_spending_patterns` for the review month.
 - `betteroff_list_recurring`.
 - `betteroff_get_net_worth_history`, then `betteroff_explain_net_worth_change` between the valuations nearest the start and end of the month, when both exist.
-- `betteroff_list_observations`.
+- `betteroff_list_findings`.
 
 Skip a read whose tool is hidden or returns `INSUFFICIENT_SCOPE`, and name the missing permission in the data limits.
 

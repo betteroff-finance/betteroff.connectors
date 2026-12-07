@@ -42,7 +42,7 @@ def render(catalog):
 Connector package {catalog['version']} describes hosted server {catalog['serverVersion']} at `{catalog['server']}` and defines {len(tools)} tools: {len(tools) - writes} read tools and {writes} write tools. A client sees only the tools its granted scopes allow.
 
 - **Read** tools return data and change nothing.
-- **Write** tools save a pending correction, add a public wallet address to track, start one of your BetterOff agents, or send feedback. None can apply a correction or move money. You approve corrections in BetterOff. Wallet tracking, agent runs, and feedback take effect when called.
+- **Write** tools save proposals you approve in BetterOff, add or update hand-entered accounts, edit a business's books after the user's clear yes, respond to findings, start or ask your BetterOff agents, track a public wallet, or send feedback. None moves money, pays bills, or places trades. Corrections and household file proposals change nothing until you approve them in BetterOff; the other write tools take effect when called.
 - BetterOff has one plan, Plus (paid from sign-up, no free trial, 30-day money-back guarantee). Without a subscription or comp the household is read-only, and tools that need Plus return `CORE_REQUIRED`, over MCP or REST.
 
 The same catalog is available as [tools.json](../tools.json). With an API token, call any tool at `POST https://api.betteroff.finance/v1/tools/{{name}}`; see the [developer documentation](https://betteroff.finance/developers) and the [tool OpenAPI document]({catalog['openapi']}).
