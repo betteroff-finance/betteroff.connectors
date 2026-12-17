@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "betteroff",
-	"version": "0.7.0",
+	"version": "0.6.1",
 	"description": "See net worth, spending, cash flow, investments, and debt from your BetterOff accounts; prepare corrections for approval.",
 	"author": {
 		"name": "FinSync LLC"
@@ -97,7 +97,7 @@
 				},
 				"demo_recording_url": "https://youtu.be/TJ_axiefyeY",
 				"commerce": false,
-				"commerce_description": "BetterOff does not sell products or process payments in ChatGPT. The plugin reads household finances and prepares corrections for approval in BetterOff."
+				"commerce_description": "BetterOff does not sell products or process payments in ChatGPT. The plugin reads household and business finances and prepares corrections for approval in BetterOff."
 			},
 			"publication": {
 				"countries": ["US"],

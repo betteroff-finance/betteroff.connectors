@@ -25,6 +25,7 @@ Describe only tools exposed in the current chat. If no correction tools are avai
 | Gross account deposits and withdrawals | `betteroff_get_account_flows` |
 | Household income and expenses | `betteroff_get_cash_flow` |
 | Cash-plan scenario from confirmed amounts | `betteroff_preview_cash_plan` |
+| Household's own order for idle cash, keep-back amount and split | `betteroff_get_cash_rules` |
 | Observed recurring payments | `betteroff_list_recurring` |
 | Portfolio positions, allocation and concentration | `betteroff_get_portfolio` |
 | DeFi assets and liabilities | `betteroff_get_defi_positions` |
@@ -40,45 +41,10 @@ Describe only tools exposed in the current chat. If no correction tools are avai
 | Start a plan checkout | `betteroff_get_checkout_link` |
 | Add a public wallet to track | `betteroff_track_wallet` |
 | Stored financial findings | `betteroff_list_findings` |
-| Dismiss, snooze or mark done a finding | `betteroff_respond_to_finding` |
-| Day-by-day balance forecast for checking and savings | `betteroff_forecast_balances` |
-| Facts before a purchase | `betteroff_check_purchase` |
-| What the household already told BetterOff | `betteroff_get_household_file` |
-| Save a lasting fact the user states | `betteroff_propose_household_fact` |
-| Save a money decision the user made | `betteroff_record_decision` |
-| Add a hand-entered account | `betteroff_add_manual_account` |
-| Update a hand-entered balance | `betteroff_update_manual_balance` |
-| Full tax return for a year | `betteroff_tax_return` |
-| Ranked tax moves for the year | `betteroff_tax_plan` |
-| One tax change's effect | `betteroff_tax_scenario` |
-| Why a return line is what it is | `betteroff_tax_trace` |
-| Guided tax interview | `betteroff_tax_interview` |
-| Tax provisions, limits and deadlines | `betteroff_get_tax_provisions` |
-| How the tax rules connect | `betteroff_get_tax_graph` |
-| Remaining tax moves this year | `betteroff_get_tax_optimization` |
-| Tax breaks the household or business qualifies for | `betteroff_get_tax_breaks` |
-| Tax-year gains, losses and crypto income | `betteroff_get_tax_summary` |
-| Open tax lots | `betteroff_list_tax_lots` |
-| Lots below cost basis | `betteroff_list_harvest_candidates` |
-| Cost basis per holding | `betteroff_get_cost_basis` |
-| Tax effect of a sale | `betteroff_preview_sale_tax` |
-| Business taxes from the books | `betteroff_get_business_taxes` |
-| Crew receipts | `betteroff_list_crew_receipts` |
-| Approve or mark paid a crew receipt | `betteroff_decide_crew_receipt` |
-| Recategorize a business transaction | `betteroff_recategorize_transaction` |
-| Mark a charge business or personal | `betteroff_mark_business_or_personal` |
-| Note what a business charge was for | `betteroff_add_charge_note` |
-| Log a business trip | `betteroff_log_trip` |
-| Assign a charge to a job | `betteroff_assign_charge_to_job` |
-| Ask an agent to check something | `betteroff_request_check` |
-| An agent's answer | `betteroff_get_request` |
-| The household's agents, schedules and last runs | `betteroff_list_agents` |
-| One agent run's status and findings | `betteroff_get_agent_run` |
-| Chief's ranked weekly list | `betteroff_get_chief_list` |
-| Start an agent run now | `betteroff_run_agent` |
 | Prepare category correction | `betteroff_propose_category_change` |
 | Prepare recurring classification | `betteroff_propose_recurring_kind` |
 | Prepare stated debt terms | `betteroff_propose_debt_details` |
+| Prepare user-stated allocation targets | `betteroff_propose_allocation_targets` |
 | Prepare a user-stated budget | `betteroff_propose_budget` |
 | Send approved diagnostic feedback | `betteroff_submit_feedback` |
 
@@ -106,7 +72,7 @@ Read `code` and `retryable` before calling again. Never interpret a failed looku
 - For `RESULT_TOO_LARGE`, narrow the date range, account, filters, or page size. Follow returned cursors rather than asking for every row at once.
 - For `INSUFFICIENT_SCOPE`, tell the user to reconnect with the required permission.
 - For `INCOMPLETE_DATA`, name the missing inputs and follow the returned next step.
-- For `CORE_REQUIRED`, tell the user that this tool needs the Plus plan, while the other tools work on every plan, and give the returned `nextStep`. Do not retry or substitute other reads for the missing data.
+- For `CORE_REQUIRED`, `PLAN_REQUIRED` or `FEATURE_NOT_INCLUDED`, tell the user that this tool needs a BetterOff subscription, while other tools work without one, and give the returned `nextStep`. Do not retry or substitute other reads for the missing data.
 - `AGENT_AI_CONSENT_REQUIRED`: explain that every household member must enable Chat data access in BetterOff settings. Stop reading until the user confirms the change.
 - `AGENT_GRANT_REVOKED`: the connection expired or was disconnected. Ask the user to reconnect BetterOff; do not switch credentials or channels to bypass it.
 - After the user fixes a blocker, retry the blocked step and resume the original task. Confirm success from a usable result, not from sign-in alone.
