@@ -5,7 +5,7 @@
 
 [All clients](../README.md#install-the-connector) · [Connector reference](connector.md)
 
-Connector package 0.7.0 describes hosted server 0.11.0 at `https://api.betteroff.finance/mcp` and defines 65 tools: 46 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
+Connector package 0.7.0 describes hosted server 0.13.2 at `https://api.betteroff.finance/mcp` and defines 66 tools: 47 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
 
 - **Read** tools return data and change nothing.
 - **Write** tools save proposals you approve in BetterOff, add or update hand-entered accounts, edit a business's books after the user's clear yes, respond to findings, start or ask your BetterOff agents, track a public wallet, or send feedback. None moves money, pays bills, or places trades. Corrections and household file proposals change nothing until you approve them in BetterOff; the other write tools take effect when called.
@@ -46,6 +46,7 @@ The same catalog is available as [tools.json](../tools.json). With an API token,
 | `betteroff_list_tax_lots` | Read | `investments:read` | Open tax lots in taxable accounts by holding term. |
 | `betteroff_list_harvest_candidates` | Read | `investments:read` | Taxable lots worth less than their cost basis, with wash-sale exposure. |
 | `betteroff_get_tax_optimization` | Read | `investments:read`, `transactions:read` | This year's remaining tax moves, ranked by due date, with contribution room. |
+| `betteroff_get_tax_breaks` | Read | `investments:read`, `transactions:read` | Every federal and state tax break checked against the account's data, ranked by dollars. |
 | `betteroff_get_cost_basis` | Read | `investments:read` | Cost basis, unrealized gain and short- and long-term split per taxable holding. |
 | `betteroff_preview_sale_tax` | Read | `investments:read` | Estimated tax effect of selling part of a taxable holding. |
 | `betteroff_get_checklist` | Read | `checklist:read` | Financial checklist progress, such as insurance, estate documents, and emergency fund. |
