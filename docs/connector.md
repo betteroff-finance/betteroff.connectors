@@ -18,7 +18,7 @@ Confirm that the result identifies your household and reports observation dates 
 
 ## What the connector can do
 
-Connector package 0.7.0 describes hosted server 0.11.0 and defines up to 65 tools; clients see only the tools allowed by their permissions. The [tool reference](tools.md) lists each tool's access and scopes:
+Connector package 0.7.0 describes hosted server 0.13.2 and defines up to 66 tools; clients see only the tools allowed by their permissions. The [tool reference](tools.md) lists each tool's access and scopes:
 
 - **42 financial reads and analyses** cover setup status, accounts, net worth, cash flow, balance forecasts, recurring items, holdings, cost basis and tax lots, transactions, spending, debts, budgets, taxes (the full return, tax plans, scenarios, line traces, the tax interview, provisions, business taxes, and tax-year summaries), giving, checklist progress, deadlines, findings, financial activity, purchase checks, the household file, crew receipts, and plan checkout links.
 - **Four correction proposals** cover payment categories, recurring items, debt details, and budgets. Nothing changes until you approve the proposal in BetterOff.

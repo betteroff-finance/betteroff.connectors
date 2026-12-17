@@ -56,6 +56,7 @@ Describe only tools exposed in the current chat. If no correction tools are avai
 | Tax provisions, limits and deadlines | `betteroff_get_tax_provisions` |
 | How the tax rules connect | `betteroff_get_tax_graph` |
 | Remaining tax moves this year | `betteroff_get_tax_optimization` |
+| Tax breaks the household or business qualifies for | `betteroff_get_tax_breaks` |
 | Tax-year gains, losses and crypto income | `betteroff_get_tax_summary` |
 | Open tax lots | `betteroff_list_tax_lots` |
 | Lots below cost basis | `betteroff_list_harvest_candidates` |
