@@ -5,7 +5,7 @@
 
 [All clients](../README.md#install-the-connector) · [Connector reference](connector.md)
 
-Connector package 0.7.0 describes hosted server 0.13.2 at `https://api.betteroff.finance/mcp` and defines 66 tools: 47 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
+Connector package 0.7.0 describes hosted server 0.17.0 at `https://api.betteroff.finance/mcp` and defines 67 tools: 48 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
 
 - **Read** tools return data and change nothing.
 - **Write** tools save proposals you approve in BetterOff, add or update hand-entered accounts, edit a business's books after the user's clear yes, respond to findings, start or ask your BetterOff agents, track a public wallet, or send feedback. None moves money, pays bills, or places trades. Corrections and household file proposals change nothing until you approve them in BetterOff; the other write tools take effect when called.
@@ -17,6 +17,7 @@ The same catalog is available as [tools.json](../tools.json). With an API token,
 | --- | --- | --- | --- |
 | `betteroff_get_overview` | Read | `accounts:read`, `networth:read` | Household valuation, data coverage, identity, and connection health. |
 | `betteroff_get_setup_status` | Read | `accounts:read` | Remaining setup steps, billing status, and reconnect links. |
+| `betteroff_list_households` | Read | `accounts:read` | The households and businesses this connection can read, with their ids and permissions. |
 | `betteroff_list_accounts` | Read | `accounts:read` | Accounts with balances and balance observation dates. |
 | `betteroff_get_net_worth_history` | Read | `networth:read` | Stored net-worth valuations over a period. |
 | `betteroff_explain_net_worth_change` | Read | `networth:read` | Reconciles the change between two stored valuations. |

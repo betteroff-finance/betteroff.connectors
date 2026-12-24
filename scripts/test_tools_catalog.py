@@ -187,7 +187,7 @@ class ToolCatalogTests(unittest.TestCase):
         self.assertIn(f'README.md must state "{count} tools"', check(self.root))
 
     def test_render_counts_tools(self):
-        self.assertIn('66 tools: 47 read tools and 19 write tools', render(json.loads((ROOT / 'tools.json').read_text())))
+        self.assertIn('67 tools: 48 read tools and 19 write tools', render(json.loads((ROOT / 'tools.json').read_text())))
 
 
     def test_live_skill_input_drift_fails(self):
