@@ -22,7 +22,7 @@
 		"com.openai": {
 			"interface": {
 				"displayName": "BetterOff",
-				"longDescription": "Ask about your money across the bank accounts, investments, and crypto wallets connected to BetterOff. Find a restaurant charge, compare monthly spending, review subscriptions, or see your net worth and DeFi positions.\n\nChoose what the assistant can access. Answers include dates and flag incomplete data. Category, recurring-payment, and debt-detail corrections require approval in BetterOff. The plugin cannot apply corrections, move money, pay bills, or place trades.",
+				"longDescription": "Ask about your money across the bank accounts, investments, and crypto wallets connected to BetterOff. Find a restaurant charge, compare monthly spending, review subscriptions, or see your net worth and DeFi positions.\n\nChoose what the assistant can access. Answers include dates and flag incomplete data. For a household, category, recurring-payment, and debt-detail corrections wait for your approval in BetterOff. For a business, the plugin can change a transaction's category when you ask. It can't move money, pay bills, or place trades.",
 				"category": "Finance",
 				"capabilities": [
 					"Check net worth and balance dates",
