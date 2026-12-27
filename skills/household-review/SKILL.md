@@ -64,6 +64,11 @@ Describe only tools exposed in the current chat. If no correction tools are avai
 | Cost basis per holding | `betteroff_get_cost_basis` |
 | Tax effect of a sale | `betteroff_preview_sale_tax` |
 | Business taxes from the books | `betteroff_get_business_taxes` |
+| Business profit and loss | `betteroff_get_business_profit` |
+| Profit by client | `betteroff_get_client_profit` |
+| What clients owe the business | `betteroff_get_money_owed` |
+| Supplier bills to pay | `betteroff_get_bills_owed` |
+| Whether business cash covers what is coming | `betteroff_get_cash_outlook` |
 | Crew receipts | `betteroff_list_crew_receipts` |
 | Approve or mark paid a crew receipt | `betteroff_decide_crew_receipt` |
 | Recategorize a business transaction | `betteroff_recategorize_transaction` |

@@ -5,7 +5,7 @@
 
 [All clients](../README.md#install-the-connector) · [Connector reference](connector.md)
 
-Connector package 0.7.0 describes hosted server 0.17.0 at `https://api.betteroff.finance/mcp` and defines 67 tools: 48 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
+Connector package 0.7.1 describes hosted server 0.17.18 at `https://api.betteroff.finance/mcp` and defines 72 tools: 53 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
 
 - **Read** tools return data and change nothing.
 - **Write** tools save proposals you approve in BetterOff, add or update hand-entered accounts, edit a business's books after the user's clear yes, respond to findings, start or ask your BetterOff agents, track a public wallet, or send feedback. None moves money, pays bills, or places trades. Corrections and household file proposals change nothing until you approve them in BetterOff; the other write tools take effect when called.
@@ -33,15 +33,20 @@ The same catalog is available as [tools.json](../tools.json). With an API token,
 | `betteroff_get_defi_positions` | Read | `investments:read` | DeFi lending, staking, and liquidity positions with assets and liabilities. |
 | `betteroff_list_debts` | Read | `debts:read` | Debt balances, terms, and missing terms. |
 | `betteroff_simulate_debt_payoff` | Read | `debts:read` | Arithmetic payoff scenarios; refuses when terms are missing. |
-| `betteroff_estimate_quarterly_tax` | Read | `cashflow:read` | US federal safe-harbor estimated tax from figures the user states. |
-| `betteroff_tax_return` | Read | `cashflow:read` | The household's full federal, state and local return for a year from its own figures. |
-| `betteroff_tax_plan` | Read | `cashflow:read` | Every tax move for the year, ranked by what it may save. |
-| `betteroff_tax_scenario` | Read | `cashflow:read` | What one change, such as a contribution, a gift or a Roth conversion, may do to this year's tax. |
-| `betteroff_tax_trace` | Read | `cashflow:read` | Why one line of the return is what it is, and which figures drive it. |
+| `betteroff_estimate_quarterly_tax` | Read | `taxes:read` | US federal safe-harbor estimated tax from figures the user states. |
+| `betteroff_tax_return` | Read | `taxes:read` | The household's full federal, state and local return for a year from its own figures. |
+| `betteroff_tax_plan` | Read | `taxes:read` | Every tax move for the year, ranked by what it may save. |
+| `betteroff_tax_scenario` | Read | `taxes:read` | What one change, such as a contribution, a gift or a Roth conversion, may do to this year's tax. |
+| `betteroff_tax_trace` | Read | `taxes:read` | Why one line of the return is what it is, and which figures drive it. |
 | `betteroff_tax_interview` | Read | `investments:read`, `transactions:read` | The guided tax return interview: draft refund or balance due and the next open questions. |
-| `betteroff_get_tax_provisions` | Read | `cashflow:read` | US federal tax provisions for a year: limits, phase-outs, deadlines and state treatment. |
-| `betteroff_get_tax_graph` | Read | `cashflow:read` | How the tax rules connect: what feeds each line and where each rule comes from. |
-| `betteroff_get_business_taxes` | Read | `cashflow:read` | The business's federal tax picture from its books: set-asides, estimated payments, 1099s and year-end items. |
+| `betteroff_get_tax_provisions` | Read | `taxes:read` | US federal tax provisions for a year: limits, phase-outs, deadlines and state treatment. |
+| `betteroff_get_tax_graph` | Read | `taxes:read` | How the tax rules connect: what feeds each line and where each rule comes from. |
+| `betteroff_get_business_taxes` | Read | `taxes:read` | The business's federal tax picture from its books: set-asides, estimated payments, 1099s and year-end items. |
+| `betteroff_get_bills_owed` | Read | `accounts:read`, `cashflow:read`, `clients:read` | Open supplier bills, what checking covers this week, and the late clients whose payment would cover the rest. |
+| `betteroff_get_business_profit` | Read | `cashflow:read` | The business's profit and loss for a period, by category and month. |
+| `betteroff_get_client_profit` | Read | `clients:read` | Profit and margin by client. |
+| `betteroff_get_money_owed` | Read | `clients:read` | What each client owes, which invoices are past due, and what falls due in 30 and 60 days. |
+| `betteroff_get_cash_outlook` | Read | `accounts:read`, `cashflow:read`, `clients:read` | Whether the business's cash covers the bills and client payments due over the next 30 to 60 days. |
 | `betteroff_get_giving_and_fees` | Read | `transactions:read` | Yearly charitable giving, personal gifts, bank fees, and investment fees. |
 | `betteroff_get_tax_summary` | Read | `investments:read`, `transactions:read` | A tax year's realized gains and losses, Form 8949 totals and crypto income. |
 | `betteroff_list_tax_lots` | Read | `investments:read` | Open tax lots in taxable accounts by holding term. |
