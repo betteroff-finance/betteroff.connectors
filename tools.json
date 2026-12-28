@@ -1,7 +1,7 @@
 {
   "server": "https://api.betteroff.finance/mcp",
   "version": "0.7.1",
-  "serverVersion": "0.17.18",
+  "serverVersion": "0.18.0",
   "openapi": "https://api.betteroff.finance/openapi/tools.json",
   "tools": [
     {"name": "betteroff_get_overview", "title": "Get overview", "scopes": ["accounts:read", "networth:read"], "readOnly": true, "summary": "Household valuation, data coverage, identity, and connection health.", "description": "Use this when the user asks for a household financial overview or data coverage. Get a compact household picture: latest stored valuation, account coverage, canonical ledger review counts, and the masked login and household name. No provider refresh."},
