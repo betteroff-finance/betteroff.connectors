@@ -5,7 +5,7 @@
 
 [All clients](../README.md#install-the-connector) · [Connector reference](connector.md)
 
-Connector package 0.7.1 describes hosted server 0.17.18 at `https://api.betteroff.finance/mcp` and defines 72 tools: 53 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
+Connector package 0.7.1 describes hosted server 0.18.0 at `https://api.betteroff.finance/mcp` and defines 72 tools: 53 read tools and 19 write tools. A client sees only the tools its granted scopes allow.
 
 - **Read** tools return data and change nothing.
 - **Write** tools save proposals you approve in BetterOff, add or update hand-entered accounts, edit a business's books after the user's clear yes, respond to findings, start or ask your BetterOff agents, track a public wallet, or send feedback. None moves money, pays bills, or places trades. Corrections and household file proposals change nothing until you approve them in BetterOff; the other write tools take effect when called.
