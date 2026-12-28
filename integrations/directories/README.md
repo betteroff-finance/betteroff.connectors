@@ -12,7 +12,7 @@ Recorded October 13, 2026; the ChatGPT row was updated November 2, 2026, and eve
 
 | Destination | Status | Next step |
 | --- | --- | --- |
-| [Official MCP Registry](#official-mcp-registry) | Published as `finance.betteroff/mcp`. [server.json](server.json) 0.5.4 (Chief description) is not yet published | Publish 0.5.4 through the Registry API with DNS login |
+| [Official MCP Registry](#official-mcp-registry) | Published as `finance.betteroff/mcp`. Version 0.5.4 (Chief description) was published December 28, 2026 | None |
 | Official MCP Registry, `finance.betteroff/public` | Deprecated October 29, 2026 at 08:13:51 UTC. Its remote `https://betteroff.finance/mcp` redirects to `/agents`, so connections failed. Glama copied this entry | Ask Glama to drop its copy |
 | [Smithery](#smithery) | Page returns Not found. Smithery ended its proxy and accounts October 31, 2026 | Recheck whether it lists direct URLs |
 | [Claude connector directory](#chatgpt-and-claude-connector-directories) | Not submitted. Copy refreshed November 19, 2026 for Chief and the agent tools | Submit through the developer portal (owner action) |
@@ -113,7 +113,7 @@ Keep reviewer credentials outside this public repository. The recorded Glama tes
 
 ## Official MCP Registry
 
-**Published** as `finance.betteroff/mcp` on October 13, 2026. Version 0.5.2, which changes only the description, was published October 29, 2026 at 08:14:01 UTC through the Registry API with DNS login, and a public GET confirmed it as latest. The latest Registry record should match [server.json](server.json); the Registry needs a new version for every change, including metadata-only updates. DNS ownership of `betteroff.finance` is verified; the signing key stays in ignored local storage.
+**Published** as `finance.betteroff/mcp` on October 13, 2026. Version 0.5.2, which changes only the description, was published October 29, 2026 at 08:14:01 UTC through the Registry API with DNS login, and a public GET confirmed it as latest. Version 0.5.4, which changes only the description, was published December 28, 2026 at 19:04:50 UTC the same way, and a public GET confirmed it as latest. The latest Registry record should match [server.json](server.json); the Registry needs a new version for every change, including metadata-only updates. DNS ownership of `betteroff.finance` is verified; the signing key was replaced on December 28, 2026 and is kept in the maintainers' secret manager, never in a checkout.
 
 The older `finance.betteroff/public` 1.0.0 record points to a retired anonymous endpoint. It was marked deprecated on October 29, 2026. Do not use it for setup.
 
